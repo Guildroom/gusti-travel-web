@@ -10,12 +10,12 @@ const compat = new FlatCompat({
 });
 
 const eslintConfig = [
-  ...compat.extends({
-    extends: ["next/core-web-vitals"],
+  ...compat.extends("next/core-web-vitals"),
+  {
     rules: {
       "@next/next/no-html-link-for-pages": "off",
     },
-  }),
+  },
 ];
 
 export default eslintConfig;

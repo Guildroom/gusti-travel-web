@@ -1,187 +1,311 @@
-import QuizSection from "./component/QuizSection";
-
-const recommendedTours = [
-  {
-    id: 1,
-    name: "Spiritual Healing Journey",
-    category: "Spiritual Healing",
-    location: "Ubud",
-    duration: "3 Days",
-    price: "$299",
-    description:
-      "Experience inner peace through traditional Balinese healing rituals",
-  },
-  {
-    id: 2,
-    name: "Instagram Worthy Tour",
-    category: "Instagram Tour",
-    location: "Various",
-    duration: "2 Days",
-    price: "$249",
-    description: "Visit the most photogenic spots in Bali",
-  },
-  {
-    id: 3,
-    name: "Complete Bali Experience",
-    category: "Complete Bali",
-    location: "All Bali",
-    duration: "7 Days",
-    price: "$899",
-    description: "The ultimate Bali tour covering all major attractions",
-  },
-];
-
-const recommendedActivities = [
-  {
-    id: 1,
-    name: "Traditional Balinese Cooking Class",
-    category: "Cooking",
-    location: "Ubud",
-    duration: "4 Hours",
-    price: "$45",
-    description: "Learn to cook authentic Balinese dishes with local chefs",
-  },
-  {
-    id: 2,
-    name: "Scuba Diving Adventure",
-    category: "Water Sports",
-    location: "Amed",
-    duration: "Half Day",
-    price: "$89",
-    description: "Explore underwater beauty and coral reefs",
-  },
-  {
-    id: 3,
-    name: "Sunrise Yoga Session",
-    category: "Wellness",
-    location: "Canggu",
-    duration: "2 Hours",
-    price: "$25",
-    description: "Start your day with peaceful yoga overlooking rice fields",
-  },
-];
+import ExperienceCollection from "./components/home/experience-collection";
+import QuizButton from "./components/site/quiz-button";
 
 export default function Home() {
   return (
     <>
-      <QuizSection />
-
-      {/* Recommended Tours Section */}
-      <section className="py-16 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
-              Recommended Tours
-            </h2>
-            <p className="text-lg text-gray-600">
-              Discover our most popular tour packages
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {recommendedTours.map((tour) => (
-              <a
-                key={tour.id}
-                href={`/tour/detail?id=${tour.id}`}
-                className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 block"
-              >
-                <div className="h-48 bg-gradient-to-br from-teal-400 to-blue-500 flex items-center justify-center">
-                  <span className="text-white text-6xl">🏝️</span>
-                </div>
-                <div className="p-6">
-                  <h3 className="text-xl font-bold text-gray-800 mb-2">
-                    {tour.name}
-                  </h3>
-                  <p className="text-sm text-gray-600 mb-3">
-                    {tour.description}
-                  </p>
-                  <div className="flex items-center justify-between text-sm text-gray-500 mb-4">
-                    <span>📍 {tour.location}</span>
-                    <span>⏱️ {tour.duration}</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-2xl font-bold text-teal-600">
-                      {tour.price}
-                    </span>
-                    <span className="bg-teal-600 text-white px-4 py-2 rounded-md hover:bg-teal-700 transition inline-block">
-                      View Details
-                    </span>
-                  </div>
-                </div>
-              </a>
-            ))}
-          </div>
-
-          <div className="text-center mt-10">
-            <a
-              href="/tour"
-              className="inline-block bg-teal-600 text-white px-8 py-3 rounded-md hover:bg-teal-700 transition font-semibold"
-            >
-              View All Tours
+      <section className="hero" id="home">
+        <div
+          className="hero-bg photo"
+          role="img"
+          aria-label="Tropical landscape, Bali-inspired imagery"
+        />
+        <div className="wrap hero-content">
+          <div className="eyebrow">Beyond the ordinary · Bali</div>
+          <h1>
+            Bali, personally
+            <br />
+            <em>yours.</em>
+          </h1>
+          <p>
+            Private journeys shaped around who you are. Discover the island
+            through its people, sacred traditions, wild landscapes and the
+            moments in between.
+          </p>
+          <div className="hero-actions">
+            <QuizButton className="btn light">
+              Find your Bali <span className="arrow">↗</span>
+            </QuizButton>
+            <a className="textlink" href="#experiences">
+              Explore experiences <span className="arrow">↓</span>
             </a>
+          </div>
+        </div>
+        <div className="hero-bottom">
+          <span>Travel with intention</span>
+          <span>01 / A different way to discover Bali</span>
+        </div>
+      </section>
+
+      <div className="trust">
+        <div className="wrap trustin">
+          <div>
+            <span className="miniicon">◎</span> Always private
+          </div>
+          <div>
+            <span className="miniicon">✧</span> Thoughtfully tailored
+          </div>
+          <div>
+            <span className="miniicon">◇</span> Local perspectives
+          </div>
+          <div>
+            <span className="miniicon">○</span> Personal attention
+          </div>
+        </div>
+      </div>
+
+      <section className="section" id="philosophy">
+        <div className="wrap intro">
+          <div>
+            <div className="eyebrow">The Sunya way</div>
+            <h2>
+              Less following.
+              <br />
+              More <em>belonging.</em>
+            </h2>
+            <p>
+              There is no single way to experience Bali. Perhaps yours is a
+              quiet morning in a village, a conversation with a local artisan, a
+              waterfall beyond the usual trail, or an afternoon made for
+              beautiful photographs.
+            </p>
+            <p>
+              We bring together the warmth of local hospitality and the ease of
+              a carefully planned private journey. Your interests set the
+              direction; our attention to detail makes it effortless.
+            </p>
+            <QuizButton className="textlink">
+              Let us get to know you <span className="arrow">↗</span>
+            </QuizButton>
+          </div>
+          <div
+            className="intro-photo photo"
+            role="img"
+            aria-label="Bali-inspired landscape"
+          >
+            <div className="stamp">
+              <span>
+                DESIGNED FOR<b>you.</b> NOT THE CROWD
+              </span>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Recommended Activities Section */}
-      <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
-              Recommended Activities
+      <ExperienceCollection />
+
+      <section className="section quiztease" id="journey">
+        <div className="wrap">
+          <div>
+            <div className="eyebrow">Your personal journey designer</div>
+            <h2>
+              What kind of Bali
+              <br />
+              is <em>calling you?</em>
             </h2>
-            <p className="text-lg text-gray-600">
-              Experience the best activities Bali has to offer
+            <p>
+              Tell us what you love, how long you have, and how you like to
+              travel. In a few simple steps, discover a personalised starting
+              point for your private Bali journey.
+            </p>
+            <QuizButton className="btn light">
+              Start my journey <span className="arrow">↗</span>
+            </QuizButton>
+            <p style={{ fontSize: 11, margin: "13px 0 0" }}>
+              Around 2 minutes · No booking commitment
             </p>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {recommendedActivities.map((activity) => (
-              <a
-                key={activity.id}
-                href={`/activity/detail?id=${activity.id}`}
-                className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 block"
-              >
-                <div className="h-48 bg-gradient-to-br from-purple-400 to-pink-500 flex items-center justify-center">
-                  <span className="text-white text-6xl">
-                    {activity.category === "Water Sports" && "🏄"}
-                    {activity.category === "Cooking" && "🍳"}
-                    {activity.category === "Wellness" && "🧘"}
-                  </span>
-                </div>
-                <div className="p-6">
-                  <h3 className="text-xl font-bold text-gray-800 mb-2">
-                    {activity.name}
-                  </h3>
-                  <p className="text-sm text-gray-600 mb-3">
-                    {activity.description}
-                  </p>
-                  <div className="flex items-center justify-between text-sm text-gray-500 mb-4">
-                    <span>📍 {activity.location}</span>
-                    <span>⏱️ {activity.duration}</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-2xl font-bold text-purple-600">
-                      {activity.price}
-                    </span>
-                    <span className="bg-purple-600 text-white px-4 py-2 rounded-md hover:bg-purple-700 transition inline-block">
-                      View Details
-                    </span>
-                  </div>
-                </div>
-              </a>
-            ))}
-          </div>
-
-          <div className="text-center mt-10">
-            <a
-              href="/activity"
-              className="inline-block bg-purple-600 text-white px-8 py-3 rounded-md hover:bg-purple-700 transition font-semibold"
-            >
-              View All Activities
-            </a>
+          <div className="preview-quiz">
+            <div className="progress-meta">
+              <span>Your Bali profile</span>
+              <span>01 / 07</span>
+            </div>
+            <div className="tiny-progress" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+              <i />
+              <i />
+              <i />
+              <i />
+            </div>
+            <h3>
+              How long would you
+              <br />
+              like to explore?
+            </h3>
+            <div className="sample-option">
+              One unforgettable day <span className="circle" />
+            </div>
+            <div className="sample-option selected">
+              5–7 days of discovery <span className="circle" />
+            </div>
+            <div className="sample-option">
+              10–14 days, unhurried <span className="circle" />
+            </div>
+            <QuizButton className="btn">
+              Begin the quiz <span className="arrow">→</span>
+            </QuizButton>
           </div>
         </div>
+      </section>
+
+      <section className="section" id="how">
+        <div className="wrap">
+          <div className="section-head">
+            <div>
+              <div className="eyebrow">Simple by design</div>
+              <h2>
+                From curiosity
+                <br />
+                to <em>your journey.</em>
+              </h2>
+            </div>
+            <p>
+              Personal service begins before you arrive. A real conversation
+              turns your ideas into a thoughtfully considered itinerary.
+            </p>
+          </div>
+          <div className="howgrid">
+            <div className="howitem">
+              <span className="number">01.</span>
+              <h3>Tell us your story</h3>
+              <p>
+                Take the interactive quiz. Choose your interests, travel dates,
+                pace and preferred level of comfort.
+              </p>
+            </div>
+            <div className="howitem">
+              <span className="number">02.</span>
+              <h3>Co-create your itinerary</h3>
+              <p>
+                Share your travel profile with our team. Together we refine the
+                route, experiences, logistics and quotation.
+              </p>
+            </div>
+            <div className="howitem">
+              <span className="number">03.</span>
+              <h3>Travel effortlessly</h3>
+              <p>
+                Once confirmed, enjoy a private journey arranged around you,
+                with attentive local support along the way.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="promise">
+        <div
+          className="photo"
+          role="img"
+          aria-label="Tropical Bali-inspired scenery"
+        />
+        <div className="promise-content">
+          <div className="eyebrow">Quiet luxury, genuine connection</div>
+          <h2>
+            The details make
+            <br />
+            the difference.
+          </h2>
+          <p>
+            Premium travel should feel personal, never impersonal. We focus on
+            meaningful experiences, comfortable logistics and thoughtful service
+            — without unnecessary extravagance.
+          </p>
+          <div className="checks">
+            <div>Private transport and guide arrangements</div>
+            <div>Locally rooted experiences, respectfully organised</div>
+            <div>Flexible pacing and personal preferences</div>
+            <div>Clear inclusions and a tailored quotation</div>
+          </div>
+          <QuizButton className="textlink">
+            Make Bali yours <span className="arrow">↗</span>
+          </QuizButton>
+        </div>
+      </section>
+
+      <section className="section" id="faq">
+        <div className="wrap faq">
+          <div
+            className="eyebrow"
+            style={{ textAlign: "center", color: "#89714e", marginBottom: 13 }}
+          >
+            Good to know
+          </div>
+          <h2>Before we begin.</h2>
+          <details>
+            <summary>Are all journeys private?</summary>
+            <p>
+              Our concept is private travel for your own party, not a shared
+              group tour. Some venues and cultural sites are public; exclusive
+              access, where available, is arranged separately.
+            </p>
+          </details>
+          <details>
+            <summary>Can I combine different travel themes?</summary>
+            <p>
+              Absolutely. Combine culture, spiritual traditions, adventure,
+              photography, ocean experiences and slower days. The quiz lets you
+              select several interests.
+            </p>
+          </details>
+          <details>
+            <summary>Are hotels included?</summary>
+            <p>
+              Accommodation is not included in the standard Sunya Journeys
+              concept. We can suggest suitable areas and hotels for you to book
+              separately. The final quotation will clearly state all inclusions
+              and exclusions.
+            </p>
+          </details>
+          <details>
+            <summary>How much does a private journey cost?</summary>
+            <p>
+              Pricing depends on your group size, duration, activities and
+              transport preferences. We prepare a personalised quotation after
+              discussing your travel profile. The quiz budget is a preference,
+              not a booking price.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Can I travel with children or request a gentler itinerary?
+            </summary>
+            <p>
+              Yes. Tell us your group composition, accessibility needs and
+              preferred pace. We will review activity suitability, travel times
+              and any special requirements before confirmation.
+            </p>
+          </details>
+          <details>
+            <summary>
+              How are spiritual and cultural experiences arranged?
+            </summary>
+            <p>
+              With respect for local customs, community permissions, dress codes
+              and the availability of hosts. Participation is always optional;
+              spiritual experiences are not medical treatments.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section className="finalcta">
+        <div className="eyebrow" style={{ color: "#89714e" }}>
+          Your Bali begins here
+        </div>
+        <h2>
+          Every journey starts
+          <br />
+          with a conversation.
+        </h2>
+        <p>
+          Let us discover what a truly personal Bali experience means to you.
+        </p>
+        <QuizButton className="btn">
+          Design my private journey <span className="arrow">↗</span>
+        </QuizButton>
       </section>
     </>
   );

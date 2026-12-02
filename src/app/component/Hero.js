@@ -13,7 +13,7 @@ export default function Hero({ onGetStarted }) {
             Welcome to our website
           </h1>
           <p className="text-lg md:text-xl mb-6">
-            Every Soul Seeks a Different Bali. Let's Find Yours
+            Every Soul Seeks a Different Bali. Let&apos;s Find Yours
           </p>
           <button
             onClick={onGetStarted}

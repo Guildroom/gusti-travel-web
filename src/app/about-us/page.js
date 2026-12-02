@@ -1,301 +1,245 @@
+import PageHero from "../components/site/page-hero";
+import QuizButton from "../components/site/quiz-button";
+
+export const metadata = {
+  title: "About us",
+};
+
+const values = [
+  {
+    icon: "◎",
+    title: "Authenticity",
+    text: "We provide genuine, culturally immersive experiences that showcase the real Bali.",
+  },
+  {
+    icon: "✧",
+    title: "Sustainability",
+    text: "Committed to eco-friendly practices that protect Bali’s natural environment.",
+  },
+  {
+    icon: "◇",
+    title: "Community",
+    text: "Supporting local communities through fair employment and charitable initiatives.",
+  },
+  {
+    icon: "○",
+    title: "Excellence",
+    text: "Delivering exceptional service and unforgettable experiences on every journey.",
+  },
+];
+
+const reasons = [
+  {
+    icon: "◈",
+    title: "Local expertise",
+    text: "Our team consists of local Balinese guides who know the island inside out.",
+  },
+  {
+    icon: "✦",
+    title: "Personalised journeys",
+    text: "Every journey is shaped around your interests, pace and travel style.",
+  },
+  {
+    icon: "◇",
+    title: "Best value",
+    text: "Competitive pricing with transparent costs and no hidden fees.",
+  },
+  {
+    icon: "◎",
+    title: "Safety first",
+    text: "Licensed guides, insured vehicles and adherence to all safety protocols.",
+  },
+  {
+    icon: "✧",
+    title: "Personal support",
+    text: "Attentive support before, during and after your journey.",
+  },
+  {
+    icon: "○",
+    title: "Trusted service",
+    text: "Thousands of travellers have trusted us with their Bali journey.",
+  },
+];
+
 export default function AboutUsPage() {
   return (
     <>
-      <div className="pt-24" />
+      <PageHero
+        eyebrow="Our story"
+        title="About Sunya Journeys"
+        subtitle="Your gateway to authentic Balinese experiences — private journeys shaped with care, curiosity and respect for the island."
+        image="/images/experience-culture.jpg"
+        crumbs={[{ label: "About us" }]}
+      />
 
-      {/* Hero Section */}
-      <section className="relative bg-gradient-to-r from-teal-500 to-blue-600 text-white py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-              About Gusti Travel
-            </h1>
-            <p className="text-xl md:text-2xl max-w-3xl mx-auto">
-              Your Gateway to Authentic Balinese Experiences
+      <section className="section">
+        <div className="wrap story-grid">
+          <div className="story-copy">
+            <div className="eyebrow">A different way to discover Bali</div>
+            <h2>
+              Rooted here.
+              <br />
+              Designed <em>around you.</em>
+            </h2>
+            <p>
+              Founded in 2015, Sunya Journeys was born from a deep love for Bali
+              and a desire to share its beauty with the world. What started as a
+              small family business has grown into a trusted name in private
+              travel.
+            </p>
+            <p>
+              We believe that travel should be more than just visiting places —
+              it should be about creating meaningful connections with local
+              culture, nature and communities. Every journey we offer is
+              carefully designed to provide authentic experiences while
+              respecting and preserving Bali’s unique heritage.
+            </p>
+            <p>
+              Our commitment goes beyond tourism. Through the Sunya Foundation,
+              we reinvest 10% of our profits back into local communities,
+              supporting education, environmental conservation and cultural
+              preservation initiatives.
+            </p>
+            <QuizButton className="textlink">
+              Start a conversation <span className="arrow">↗</span>
+            </QuizButton>
+          </div>
+          <div
+            className="story-image photo"
+            role="img"
+            aria-label="Bali-inspired cultural landscape"
+          >
+            <div className="stamp">
+              <span>
+                ROOTED IN<b>Bali.</b> MADE FOR YOU
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" style={{ background: "#ece5d8" }}>
+        <div className="wrap">
+          <div className="section-head">
+            <div>
+              <div className="eyebrow">What guides us</div>
+              <h2>
+                Our core <em>values.</em>
+              </h2>
+            </div>
+            <p>
+              The principles behind every route, every introduction and every
+              detail of your journey.
             </p>
           </div>
+          <div className="values-grid">
+            {values.map((value) => (
+              <div className="value-card" key={value.title}>
+                <span className="miniicon">{value.icon}</span>
+                <h3>{value.title}</h3>
+                <p>{value.text}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Our Story */}
-      <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <section className="section">
+        <div className="wrap">
+          <div className="section-head">
             <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-6">
-                Our Story
+              <div className="eyebrow">Why travel with us</div>
+              <h2>
+                Considered from
+                <br />
+                the very <em>first conversation.</em>
               </h2>
-              <div className="space-y-4 text-gray-600 text-lg">
-                <p>
-                  Founded in 2015, Gusti Travel was born from a deep love for
-                  Bali and a desire to share its beauty with the world. What
-                  started as a small family business has grown into one of
-                  Bali's most trusted travel companies.
-                </p>
-                <p>
-                  We believe that travel should be more than just visiting
-                  places—it should be about creating meaningful connections with
-                  local culture, nature, and communities. Every tour we offer is
-                  carefully designed to provide authentic experiences while
-                  respecting and preserving Bali's unique heritage.
-                </p>
-                <p>
-                  Our commitment goes beyond tourism. Through the Gusti
-                  Foundation, we reinvest 10% of our profits back into local
-                  communities, supporting education, environmental conservation,
-                  and cultural preservation initiatives.
-                </p>
-              </div>
             </div>
-            <div className="bg-gradient-to-br from-teal-400 to-blue-500 rounded-2xl h-96 flex items-center justify-center">
-              <span className="text-9xl">🏝️</span>
+            <p>
+              A local team, a flexible approach and a genuine commitment to
+              doing things thoughtfully.
+            </p>
+          </div>
+          <div className="values-grid three">
+            {reasons.map((reason) => (
+              <div className="value-card" key={reason.title}>
+                <span className="miniicon">{reason.icon}</span>
+                <h3>{reason.title}</h3>
+                <p>{reason.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="stats-band">
+        <div className="wrap">
+          <h2>Our journey in numbers</h2>
+          <div className="stats-grid">
+            <div className="stat">
+              <b>10+</b>
+              <span>Years of experience</span>
+            </div>
+            <div className="stat">
+              <b>50K+</b>
+              <span>Happy travellers</span>
+            </div>
+            <div className="stat">
+              <b>200+</b>
+              <span>Journey ideas</span>
+            </div>
+            <div className="stat">
+              <b>98%</b>
+              <span>Satisfaction rate</span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Our Values */}
-      <section className="py-16 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-12">
-            Our Core Values
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div className="bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition-shadow">
-              <div className="w-16 h-16 bg-teal-100 rounded-full flex items-center justify-center mb-4">
-                <span className="text-4xl">🤝</span>
-              </div>
-              <h3 className="text-xl font-bold text-gray-800 mb-3">
-                Authenticity
-              </h3>
-              <p className="text-gray-600">
-                We provide genuine, culturally immersive experiences that
-                showcase the real Bali
-              </p>
+      <section className="section">
+        <div className="wrap">
+          <div className="section-head">
+            <div>
+              <div className="eyebrow">Certified & trusted</div>
+              <h2>
+                Care you can <em>count on.</em>
+              </h2>
             </div>
-
-            <div className="bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition-shadow">
-              <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4">
-                <span className="text-4xl">🌍</span>
-              </div>
-              <h3 className="text-xl font-bold text-gray-800 mb-3">
-                Sustainability
-              </h3>
-              <p className="text-gray-600">
-                Committed to eco-friendly practices that protect Bali's natural
-                environment
-              </p>
+          </div>
+          <div className="cert-grid">
+            <div className="cert-card">
+              <span className="miniicon">✦</span>
+              <span>Licensed Tour Operator</span>
             </div>
-
-            <div className="bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition-shadow">
-              <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mb-4">
-                <span className="text-4xl">💝</span>
-              </div>
-              <h3 className="text-xl font-bold text-gray-800 mb-3">
-                Community
-              </h3>
-              <p className="text-gray-600">
-                Supporting local communities through fair employment and
-                charitable initiatives
-              </p>
+            <div className="cert-card">
+              <span className="miniicon">◇</span>
+              <span>Eco-Tourism Certified</span>
             </div>
-
-            <div className="bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition-shadow">
-              <div className="w-16 h-16 bg-pink-100 rounded-full flex items-center justify-center mb-4">
-                <span className="text-4xl">⭐</span>
-              </div>
-              <h3 className="text-xl font-bold text-gray-800 mb-3">
-                Excellence
-              </h3>
-              <p className="text-gray-600">
-                Delivering exceptional service and unforgettable experiences on
-                every journey
-              </p>
+            <div className="cert-card">
+              <span className="miniicon">◎</span>
+              <span>Safety Compliant</span>
+            </div>
+            <div className="cert-card">
+              <span className="miniicon">✧</span>
+              <span>Award Winning</span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Why Choose Us */}
-      <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-12">
-            Why Choose Gusti Travel?
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="text-center">
-              <div className="bg-teal-50 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
-                <span className="text-4xl">👥</span>
-              </div>
-              <h3 className="text-xl font-bold text-gray-800 mb-3">
-                Local Expertise
-              </h3>
-              <p className="text-gray-600">
-                Our team consists of local Balinese guides who know the island
-                inside out
-              </p>
-            </div>
-
-            <div className="text-center">
-              <div className="bg-teal-50 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
-                <span className="text-4xl">🎯</span>
-              </div>
-              <h3 className="text-xl font-bold text-gray-800 mb-3">
-                Personalized Tours
-              </h3>
-              <p className="text-gray-600">
-                Every tour is customizable to match your interests and travel
-                style
-              </p>
-            </div>
-
-            <div className="text-center">
-              <div className="bg-teal-50 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
-                <span className="text-4xl">💯</span>
-              </div>
-              <h3 className="text-xl font-bold text-gray-800 mb-3">
-                Best Value
-              </h3>
-              <p className="text-gray-600">
-                Competitive pricing with transparent costs and no hidden fees
-              </p>
-            </div>
-
-            <div className="text-center">
-              <div className="bg-teal-50 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
-                <span className="text-4xl">🛡️</span>
-              </div>
-              <h3 className="text-xl font-bold text-gray-800 mb-3">
-                Safety First
-              </h3>
-              <p className="text-gray-600">
-                Licensed guides, insured vehicles, and adherence to all safety
-                protocols
-              </p>
-            </div>
-
-            <div className="text-center">
-              <div className="bg-teal-50 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
-                <span className="text-4xl">📞</span>
-              </div>
-              <h3 className="text-xl font-bold text-gray-800 mb-3">
-                24/7 Support
-              </h3>
-              <p className="text-gray-600">
-                Round-the-clock customer service to assist you throughout your
-                journey
-              </p>
-            </div>
-
-            <div className="text-center">
-              <div className="bg-teal-50 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
-                <span className="text-4xl">🌟</span>
-              </div>
-              <h3 className="text-xl font-bold text-gray-800 mb-3">
-                Trusted Reviews
-              </h3>
-              <p className="text-gray-600">
-                Over 5,000 five-star reviews from satisfied travelers worldwide
-              </p>
-            </div>
-          </div>
+      <section className="page-cta">
+        <div className="eyebrow" style={{ color: "#89714e" }}>
+          Your Bali begins here
         </div>
-      </section>
-
-      {/* Statistics */}
-      <section className="py-16 bg-gradient-to-r from-teal-500 to-blue-600 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
-            Our Journey in Numbers
-          </h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            <div className="text-center">
-              <div className="text-4xl md:text-5xl font-bold mb-2">10+</div>
-              <div className="text-lg opacity-90">Years of Experience</div>
-            </div>
-            <div className="text-center">
-              <div className="text-4xl md:text-5xl font-bold mb-2">50K+</div>
-              <div className="text-lg opacity-90">Happy Travelers</div>
-            </div>
-            <div className="text-center">
-              <div className="text-4xl md:text-5xl font-bold mb-2">200+</div>
-              <div className="text-lg opacity-90">Tour Packages</div>
-            </div>
-            <div className="text-center">
-              <div className="text-4xl md:text-5xl font-bold mb-2">98%</div>
-              <div className="text-lg opacity-90">Satisfaction Rate</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Certifications */}
-      <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-12">
-            Certified & Trusted
-          </h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            <div className="bg-gray-50 rounded-lg p-6 flex items-center justify-center">
-              <div className="text-center">
-                <div className="text-5xl mb-2">🏆</div>
-                <p className="text-sm font-semibold text-gray-700">
-                  Licensed Tour Operator
-                </p>
-              </div>
-            </div>
-            <div className="bg-gray-50 rounded-lg p-6 flex items-center justify-center">
-              <div className="text-center">
-                <div className="text-5xl mb-2">🌿</div>
-                <p className="text-sm font-semibold text-gray-700">
-                  Eco-Tourism Certified
-                </p>
-              </div>
-            </div>
-            <div className="bg-gray-50 rounded-lg p-6 flex items-center justify-center">
-              <div className="text-center">
-                <div className="text-5xl mb-2">✅</div>
-                <p className="text-sm font-semibold text-gray-700">
-                  Safety Compliant
-                </p>
-              </div>
-            </div>
-            <div className="bg-gray-50 rounded-lg p-6 flex items-center justify-center">
-              <div className="text-center">
-                <div className="text-5xl mb-2">🎖️</div>
-                <p className="text-sm font-semibold text-gray-700">
-                  Award Winning
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-16 bg-teal-50">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-6">
-            Ready to Start Your Bali Adventure?
-          </h2>
-          <p className="text-lg text-gray-600 mb-8">
-            Let us help you create memories that will last a lifetime
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href="/tour"
-              className="bg-teal-600 text-white px-8 py-3 rounded-md hover:bg-teal-700 transition font-semibold"
-            >
-              Explore Tours
-            </a>
-            <a
-              href="#"
-              className="bg-white text-teal-600 border-2 border-teal-600 px-8 py-3 rounded-md hover:bg-teal-50 transition font-semibold"
-            >
-              Contact Us
-            </a>
-          </div>
-        </div>
+        <h2>
+          Ready to start your
+          <br />
+          Bali journey?
+        </h2>
+        <p>Let us help you create memories that will last a lifetime.</p>
+        <QuizButton className="btn">
+          Design my private journey <span className="arrow">↗</span>
+        </QuizButton>
       </section>
     </>
   );

@@ -2,420 +2,224 @@
 
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
+import Link from "next/link";
+import PageHero from "../../components/site/page-hero";
+import QuizButton from "../../components/site/quiz-button";
+import { tours, tourDetails } from "../../data/tours";
+import { wa } from "../../data/sunya";
 
-const tours = [
-  {
-    id: 1,
-    name: "Spiritual Healing Journey",
-    category: "Spiritual Healing",
-    location: "Ubud",
-    duration: "3 Days",
-    price: "$299",
-    description:
-      "Experience inner peace through traditional Balinese healing rituals",
-    fullDescription:
-      "Embark on a transformative journey through Ubud's spiritual heart. This 3-day healing retreat combines traditional Balinese purification rituals, meditation sessions with local priests, and visits to sacred temples. Experience the ancient art of Balinese healing, participate in water purification ceremonies at Tirta Empul, and learn meditation techniques from experienced spiritual guides. This tour includes accommodation in a peaceful retreat center, all meals featuring organic local cuisine, and personal consultation with a traditional healer.",
+function fallbackDetail(tour) {
+  const totalDays = Math.max(2, Number.parseInt(tour.duration, 10) || 3);
+  const middleDays = Array.from(
+    { length: Math.max(0, totalDays - 2) },
+    (_, index) => ({
+      day: `Day ${index + 2}`,
+      title: "A day designed around you",
+      activities: [
+        "Your chosen highlights and local experiences",
+        "A flexible lunch stop",
+        "Time for photographs and spontaneous discoveries",
+      ],
+    })
+  );
+
+  return {
+    ...tour,
+    fullDescription: `${tour.description}. This journey is designed as a starting point and will be shaped around your interests, travel dates and preferred pace. Your designer will confirm routes, timings and availability before anything is booked.`,
     highlights: [
-      "Water purification ceremony at Tirta Empul Temple",
-      "Private meditation session with Balinese priest",
-      "Traditional healing massage and herbal treatment",
-      "Visit to sacred mountain temple",
-      "Guided yoga and breathwork sessions",
-      "Organic vegetarian meals included",
+      "Private transport and a local guide",
+      "A flexible route shaped around your interests",
+      "Time to slow down and experience the island",
+      "Thoughtful recommendations for dining and free time",
+      "Clear inclusions before confirmation",
     ],
     included: [
-      "2 nights accommodation in spiritual retreat",
-      "All entrance fees and donations",
       "Private transportation",
-      "English-speaking spiritual guide",
-      "All meals and refreshments",
-      "Traditional healing session",
+      "English-speaking local guide",
+      "Entrance fees where stated",
+      "Drinking water and refreshments",
+      "Itinerary planning support",
     ],
     notIncluded: [
       "International flights",
       "Travel insurance",
+      "Accommodation unless stated",
       "Personal expenses",
       "Tips and gratuities",
     ],
     itinerary: [
       {
         day: "Day 1",
-        title: "Arrival & Temple Blessing",
+        title: "Arrival & first impressions",
         activities: [
-          "Pick up from hotel",
-          "Visit Tirta Empul for purification ceremony",
-          "Lunch at organic restaurant",
-          "Check-in at retreat center",
-          "Evening meditation session",
+          "Meet your guide and settle into the journey",
+          "A gentle introduction to the surrounding area",
+          "Time to rest or explore at your own pace",
         ],
       },
+      ...middleDays,
       {
-        day: "Day 2",
-        title: "Healing & Spiritual Practice",
+        day: `Day ${totalDays}`,
+        title: "A personal farewell",
         activities: [
-          "Sunrise yoga session",
-          "Traditional healing massage",
-          "Visit to sacred mountain temple",
-          "Meditation with Balinese priest",
-          "Evening sound healing",
-        ],
-      },
-      {
-        day: "Day 3",
-        title: "Integration & Departure",
-        activities: [
-          "Morning meditation",
-          "Personal consultation with healer",
-          "Closing ceremony",
-          "Lunch and relaxation",
-          "Return to hotel",
+          "A final experience, adjusted to your departure plans",
+          "Transfer or onward arrangements",
         ],
       },
     ],
-  },
-  {
-    id: 2,
-    name: "Cultural Heritage Tour",
-    category: "Cultural",
-    location: "Denpasar",
-    duration: "2 Days",
-    price: "$199",
-    description: "Explore ancient temples and traditional Balinese culture",
-    fullDescription:
-      "Immerse yourself in Bali's rich cultural heritage with this comprehensive 2-day tour. Visit iconic temples including Tanah Lot and Uluwatu, witness traditional dance performances, and explore local markets. Learn about Balinese architecture, religious practices, and daily rituals from expert local guides.",
-    highlights: [
-      "Tanah Lot Temple at sunset",
-      "Uluwatu Temple and Kecak Fire Dance",
-      "Traditional market exploration",
-      "Balinese royal palace visit",
-      "Traditional craft workshops",
-      "Authentic Balinese cuisine tasting",
-    ],
-    included: [
-      "1 night hotel accommodation",
-      "All temple entrance fees",
-      "Private air-conditioned vehicle",
-      "English-speaking guide",
-      "Breakfast and lunch",
-      "Dance performance tickets",
-    ],
-    notIncluded: [
-      "Dinner meals",
-      "Personal shopping",
-      "Travel insurance",
-      "Tips for guide and driver",
-    ],
-    itinerary: [
-      {
-        day: "Day 1",
-        title: "Temples & Traditions",
-        activities: [
-          "Hotel pick up",
-          "Taman Ayun Royal Temple",
-          "Tanah Lot Temple sunset",
-          "Traditional dinner (optional)",
-          "Hotel check-in",
-        ],
-      },
-      {
-        day: "Day 2",
-        title: "Culture & Crafts",
-        activities: [
-          "Traditional market visit",
-          "Batik workshop",
-          "Uluwatu Temple tour",
-          "Kecak Fire Dance performance",
-          "Seafood dinner at Jimbaran Bay",
-        ],
-      },
-    ],
-  },
-  {
-    id: 3,
-    name: "Nature & Adventure",
-    category: "Nature & Adventure",
-    location: "Buleleng",
-    duration: "4 Days",
-    price: "$399",
-    description: "Discover hidden waterfalls and jungle trekking",
-    fullDescription:
-      "Adventure awaits in North Bali! This 4-day expedition takes you through lush jungles, hidden waterfalls, and remote villages. Trek through rice terraces, swim in natural pools, and experience the untouched beauty of Bali's northern region. Perfect for nature lovers and adventure seekers.",
-    highlights: [
-      "Multiple waterfall visits",
-      "Jungle trekking adventures",
-      "Rice terrace hiking",
-      "Natural pool swimming",
-      "Remote village experience",
-      "Wildlife spotting opportunities",
-    ],
-    included: [
-      "3 nights accommodation",
-      "All meals during tour",
-      "Professional trekking guide",
-      "Entrance fees to all sites",
-      "Transportation in 4WD vehicle",
-      "Trekking equipment",
-    ],
-    notIncluded: [
-      "Personal trekking gear",
-      "Travel insurance",
-      "Alcoholic beverages",
-      "Personal expenses",
-    ],
-    itinerary: [
-      {
-        day: "Day 1",
-        title: "Journey North",
-        activities: [
-          "Departure from South Bali",
-          "Stop at Munduk Twin Lakes",
-          "Arrive at base camp",
-          "Orientation and preparation",
-        ],
-      },
-      {
-        day: "Day 2",
-        title: "Waterfall Expedition",
-        activities: [
-          "Trek to Sekumpul Waterfall",
-          "Swim in natural pools",
-          "Visit GitGit Waterfall",
-          "Traditional lunch in village",
-        ],
-      },
-      {
-        day: "Day 3",
-        title: "Jungle Adventure",
-        activities: [
-          "Rice terrace trekking",
-          "Jungle exploration",
-          "Wildlife observation",
-          "Evening campfire",
-        ],
-      },
-      {
-        day: "Day 4",
-        title: "Return Journey",
-        activities: [
-          "Morning nature walk",
-          "Visit spice plantation",
-          "Lunch break",
-          "Return to South Bali",
-        ],
-      },
-    ],
-  },
-];
+  };
+}
 
 function TourDetailContent() {
   const searchParams = useSearchParams();
   const tourId = searchParams.get("id");
-
-  const tour = tours.find((t) => t.id.toString() === tourId);
+  const tour = tours.find((item) => item.id.toString() === tourId);
 
   if (!tour) {
     return (
-      <div className="min-h-screen flex items-center justify-center pt-24">
-        <div className="text-center">
-          <h1 className="text-3xl font-bold text-gray-800 mb-4">
-            Tour Not Found
-          </h1>
-          <a
-            href="/tour"
-            className="text-teal-600 hover:text-teal-700 underline"
-          >
-            Back to Tours
-          </a>
+      <div className="not-found">
+        <div>
+          <h1>Journey not found</h1>
+          <p>The tour you are looking for is no longer available.</p>
+          <Link href="/tour" className="btn">
+            Back to tours <span className="arrow">↗</span>
+          </Link>
         </div>
       </div>
     );
   }
 
+  const foundDetail = tourDetails.find((item) => item.id === tour.id);
+  const detail = foundDetail ? { ...tour, ...foundDetail } : fallbackDetail(tour);
+
   const handleBookNow = () => {
-    const message = `Hello! I'm interested in booking the "${tour.name}" tour.\n\nDuration: ${tour.duration}\nPrice: ${tour.price}\n\nPlease provide more information.`;
-    const encodedMessage = encodeURIComponent(message);
-    const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
-    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
-    window.open(whatsappUrl, "_blank");
+    const message = `Hello Sunya Journeys! I'm interested in the "${tour.name}" journey.\n\nDuration: ${tour.duration}\nIndicative price: ${tour.price}\n\nPlease help me tailor it to my dates and interests.`;
+    window.open(wa(message), "_blank", "noopener,noreferrer");
   };
 
   return (
     <>
-      <div className="pt-24" />
-
-      {/* Hero Section */}
-      <section className="relative bg-gradient-to-r from-teal-500 to-blue-600 text-white py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2 text-sm mb-4 opacity-90">
-            <a href="/" className="hover:underline">
-              Home
-            </a>
-            <span>/</span>
-            <a href="/tour" className="hover:underline">
-              Tours
-            </a>
-            <span>/</span>
-            <span>{tour.name}</span>
-          </div>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">{tour.name}</h1>
-          <div className="flex flex-wrap gap-4 text-lg">
-            <span className="flex items-center gap-2">📍 {tour.location}</span>
-            <span className="flex items-center gap-2">⏱️ {tour.duration}</span>
-            <span className="flex items-center gap-2">🏷️ {tour.category}</span>
-          </div>
+      <PageHero
+        eyebrow={detail.category}
+        title={detail.name}
+        subtitle={detail.description}
+        image={detail.image}
+        crumbs={[{ label: "Tours", href: "/tour" }, { label: detail.name }]}
+        className="detail-hero"
+      >
+        <div className="detail-facts">
+          <span>◈ {detail.location}</span>
+          <span>◷ {detail.duration}</span>
+          <span>✧ {detail.category}</span>
         </div>
-      </section>
+      </PageHero>
 
-      {/* Main Content */}
-      <section className="py-12 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Left Content */}
-            <div className="lg:col-span-2 space-y-8">
-              {/* Image */}
-              <div className="h-96 bg-gradient-to-br from-teal-400 to-blue-500 rounded-2xl flex items-center justify-center">
-                <span className="text-white text-9xl">🏝️</span>
+      <section>
+        <div className="wrap detail-layout">
+          <div className="detail-flow">
+            <div
+              className="detail-image photo"
+              style={{ "--image": `url("${detail.image}")` }}
+              role="img"
+              aria-label={`${detail.name} illustrative imagery`}
+            />
+
+            <div className="detail-block">
+              <div className="eyebrow" style={{ color: "#89714e", marginBottom: 12 }}>
+                About this journey
               </div>
+              <h2>A considered way to experience Bali.</h2>
+              <p>{detail.fullDescription}</p>
+            </div>
 
-              {/* Description */}
-              <div>
-                <h2 className="text-2xl font-bold text-gray-800 mb-4">
-                  About This Tour
-                </h2>
-                <p className="text-gray-600 leading-relaxed">
-                  {tour.fullDescription}
-                </p>
-              </div>
+            <div className="detail-block">
+              <h2>Journey highlights</h2>
+              <ul className="check-list">
+                {detail.highlights.map((highlight) => (
+                  <li key={highlight}>{highlight}</li>
+                ))}
+              </ul>
+            </div>
 
-              {/* Highlights */}
-              <div>
-                <h2 className="text-2xl font-bold text-gray-800 mb-4">
-                  Tour Highlights
-                </h2>
-                <ul className="space-y-3">
-                  {tour.highlights.map((highlight, index) => (
-                    <li
-                      key={index}
-                      className="flex items-start gap-3 text-gray-600"
-                    >
-                      <span className="text-teal-600 mt-1">✓</span>
-                      <span>{highlight}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Itinerary */}
-              <div>
-                <h2 className="text-2xl font-bold text-gray-800 mb-4">
-                  Itinerary
-                </h2>
-                <div className="space-y-4">
-                  {tour.itinerary.map((day, index) => (
-                    <div
-                      key={index}
-                      className="bg-gray-50 rounded-lg p-6 border border-gray-200"
-                    >
-                      <h3 className="font-bold text-teal-600 text-lg mb-2">
-                        {day.day}: {day.title}
-                      </h3>
-                      <ul className="space-y-2">
-                        {day.activities.map((activity, actIndex) => (
-                          <li
-                            key={actIndex}
-                            className="flex items-start gap-2 text-gray-600"
-                          >
-                            <span className="text-teal-600 mt-1">•</span>
-                            <span>{activity}</span>
-                          </li>
+            <div className="detail-block">
+              <h2>Suggested itinerary</h2>
+              <div className="itinerary-list">
+                {detail.itinerary.map((day) => (
+                  <div className="itinerary-day" key={day.day}>
+                    <b>{day.day}</b>
+                    <div>
+                      <h3>{day.title}</h3>
+                      <ul>
+                        {day.activities.map((activity) => (
+                          <li key={activity}>{activity}</li>
                         ))}
                       </ul>
                     </div>
-                  ))}
-                </div>
+                  </div>
+                ))}
               </div>
-
-              {/* Included/Not Included */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                  <h3 className="text-xl font-bold text-gray-800 mb-4">
-                    What's Included
-                  </h3>
-                  <ul className="space-y-2">
-                    {tour.included.map((item, index) => (
-                      <li
-                        key={index}
-                        className="flex items-start gap-2 text-gray-600"
-                      >
-                        <span className="text-green-600 mt-1">✓</span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div>
-                  <h3 className="text-xl font-bold text-gray-800 mb-4">
-                    What's Not Included
-                  </h3>
-                  <ul className="space-y-2">
-                    {tour.notIncluded.map((item, index) => (
-                      <li
-                        key={index}
-                        className="flex items-start gap-2 text-gray-600"
-                      >
-                        <span className="text-red-600 mt-1">✗</span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
+              <p className="notice">
+                Illustrative outline only. Route, travel times, availability and
+                price are confirmed with your designer before booking.
+              </p>
             </div>
 
-            {/* Right Sidebar - Booking Card */}
-            <div className="lg:col-span-1">
-              <div className="bg-white rounded-xl shadow-xl p-6 sticky top-28 border border-gray-200">
-                <div className="text-center mb-6">
-                  <div className="text-4xl font-bold text-teal-600 mb-2">
-                    {tour.price}
-                  </div>
-                  <p className="text-gray-600">per person</p>
+            <div className="detail-block">
+              <h2>What’s included</h2>
+              <div className="detail-lists">
+                <div>
+                  <h3>Included</h3>
+                  <ul className="check-list">
+                    {detail.included.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
                 </div>
-
-                <div className="space-y-4 mb-6">
-                  <div className="flex justify-between py-3 border-b">
-                    <span className="text-gray-600">Duration</span>
-                    <span className="font-semibold text-gray-800">
-                      {tour.duration}
-                    </span>
-                  </div>
-                  <div className="flex justify-between py-3 border-b">
-                    <span className="text-gray-600">Location</span>
-                    <span className="font-semibold text-gray-800">
-                      {tour.location}
-                    </span>
-                  </div>
-                  <div className="flex justify-between py-3 border-b">
-                    <span className="text-gray-600">Category</span>
-                    <span className="font-semibold text-gray-800">
-                      {tour.category}
-                    </span>
-                  </div>
+                <div>
+                  <h3>Not included</h3>
+                  <ul className="x-list">
+                    {detail.notIncluded.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
                 </div>
-
-                <button
-                  onClick={handleBookNow}
-                  className="w-full bg-teal-600 text-white py-4 rounded-lg hover:bg-teal-700 transition text-lg font-bold shadow-lg hover:shadow-xl"
-                >
-                  Book Now via WhatsApp
-                </button>
-
-                <p className="text-center text-sm text-gray-500 mt-4">
-                  Contact us for group discounts and custom itineraries
-                </p>
               </div>
             </div>
           </div>
+
+          <aside>
+            <div className="booking-card">
+              <div className="eyebrow">Your private journey</div>
+              <div className="booking-price">
+                {detail.price}
+                <small>per person · indicative</small>
+              </div>
+              <div className="booking-rows">
+                <div className="booking-row">
+                  <span>Duration</span>
+                  <span>{detail.duration}</span>
+                </div>
+                <div className="booking-row">
+                  <span>Area</span>
+                  <span>{detail.location}</span>
+                </div>
+                <div className="booking-row">
+                  <span>Style</span>
+                  <span>{detail.category}</span>
+                </div>
+              </div>
+              <button type="button" className="btn" onClick={handleBookNow}>
+                Enquire on WhatsApp <span className="arrow">↗</span>
+              </button>
+              <QuizButton className="textlink" style={{ marginTop: 18 }}>
+                Prefer a tailored journey? <span className="arrow">↗</span>
+              </QuizButton>
+              <p className="notice">
+                Every journey is private and tailored. Your designer will confirm
+                the final route, inclusions and quotation with you.
+              </p>
+            </div>
+          </aside>
         </div>
       </section>
     </>
@@ -426,10 +230,10 @@ export default function TourDetailPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center pt-24">
-          <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-teal-600 mx-auto"></div>
-            <p className="mt-4 text-gray-600">Loading tour details...</p>
+        <div className="loading-screen">
+          <div>
+            <div className="spinner" />
+            <p>Loading journey details...</p>
           </div>
         </div>
       }

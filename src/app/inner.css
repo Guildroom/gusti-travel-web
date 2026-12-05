@@ -976,6 +976,14 @@
   outline: none;
 }
 
+.card-photo {
+  display: block;
+}
+
+.card-body h3 a:hover {
+  color: #8e714a;
+}
+
 /* Mobile safeguards */
 html,
 body {

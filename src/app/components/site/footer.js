@@ -21,7 +21,7 @@ export default function Footer() {
           <div>
             <h4>Discover</h4>
             <Link href="/#philosophy">Our philosophy</Link>
-            <Link href="/#experiences">Experiences</Link>
+            <Link href="/experiences">Experiences</Link>
             <Link href="/#how">How it works</Link>
             <Link href="/#faq">Frequently asked questions</Link>
           </div>

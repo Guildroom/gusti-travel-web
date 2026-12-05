@@ -8,7 +8,7 @@ import QuizButton from "./quiz-button";
 
 const links = [
   { href: "/#philosophy", label: "Our philosophy" },
-  { href: "/#experiences", label: "Experiences" },
+  { href: "/experiences", label: "Experiences" },
   { href: "/tour", label: "Tours" },
   { href: "/activity", label: "Activities" },
   { href: "/#faq", label: "FAQs" },

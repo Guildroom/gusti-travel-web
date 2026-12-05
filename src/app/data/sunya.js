@@ -14,6 +14,7 @@ export const experiences = [
     badge: "Local immersion",
     desc: "Meet local artisans, enter village life and discover the stories behind Balinese traditions.",
     area: "Villages & central Bali",
+    image: "/images/experience-culture.jpg",
     items: [
       "Traditional market and Balinese cooking",
       "Artisan workshop or family-hosted visit",
@@ -32,6 +33,7 @@ export const experiences = [
     badge: "Mindful discovery",
     desc: "Make space for reflection through sacred traditions, water blessings and moments of stillness.",
     area: "Central & northern Bali",
+    image: "/images/experience-spirit.jpg",
     items: [
       "Melukat water purification, subject to local guidance",
       "Temple visit with cultural interpretation",
@@ -50,6 +52,7 @@ export const experiences = [
     badge: "Off the beaten path",
     desc: "Find waterfalls, forest trails, volcanic landscapes and the wilder side of the island.",
     area: "Highlands & northern Bali",
+    image: "/images/experience-adventure.jpg",
     items: [
       "Waterfalls and scenic forest trails",
       "Volcanic landscape or suitable guided trek",
@@ -68,6 +71,7 @@ export const experiences = [
     badge: "Instagram journey",
     desc: "A stylish, unhurried route through striking landscapes, creative cafés and photo-worthy moments.",
     area: "Central, east & south Bali",
+    image: "/images/experience-social.jpg",
     items: [
       "Scenic viewpoints and architecture",
       "Golden-hour photography stops",
@@ -86,6 +90,7 @@ export const experiences = [
     badge: "Rest & connection",
     desc: "Intimate discoveries, gentle days, local flavours and time to be together without rushing.",
     area: "Countryside & quiet coast",
+    image: "/images/experience-slow.jpg",
     items: [
       "Slow village walks and seasonal food",
       "Private dining arrangements where available",
@@ -104,6 +109,7 @@ export const experiences = [
     badge: "Coastal discovery",
     desc: "Explore Bali’s marine landscapes, coastal villages and beautiful stretches of shoreline.",
     area: "East & northern coast",
+    image: "/images/experience-ocean.jpg",
     items: [
       "Guided snorkelling if conditions permit",
       "Coastal villages and seafront lunch",

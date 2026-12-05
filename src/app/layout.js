@@ -20,13 +20,37 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://sunyajourneys.com";
+const googleVerification = process.env.GOOGLE_SITE_VERIFICATION;
+
 export const metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Sunya Journeys — Bali, personally yours.",
     template: "%s · Sunya Journeys",
   },
   description:
     "Private, thoughtfully designed journeys through Bali. Discover local culture, spiritual traditions, hidden landscapes and adventures at your own pace.",
+  applicationName: "Sunya Journeys",
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "/",
+    siteName: "Sunya Journeys",
+    title: "Sunya Journeys — Bali, personally yours.",
+    description:
+      "Private, thoughtfully designed journeys through Bali. Discover local culture, spiritual traditions, hidden landscapes and adventures at your own pace.",
+  },
+  twitter: {
+    card: "summary",
+    title: "Sunya Journeys — Bali, personally yours.",
+    description:
+      "Private, thoughtfully designed journeys through Bali. Discover local culture, spiritual traditions, hidden landscapes and adventures at your own pace.",
+  },
+  ...(googleVerification
+    ? { verification: { google: googleVerification } }
+    : {}),
 };
 
 export const viewport = {
